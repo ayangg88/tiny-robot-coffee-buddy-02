@@ -261,15 +261,16 @@ def draw():
     b.stroke(b.arc(566, 738, 26, 26, -75, 75), 10, CUP)
     b.poly([(464, 686), (560, 686), (544, 792), (480, 792)], CUP)
     b.oval(512, 688, 46, 11, COFFEE)
-    # Two short S-bend curls ending well below the mouth, so the steam
-    # never crosses the face.
-    for sx, phase in ((492, 0.0), (530, 1.4)):
+    # Three S-bend curls in a dusty-rose tint, ending well below the
+    # mouth so the steam never crosses the face. (Was near-white on
+    # cream: invisible against the scarf and face panel.)
+    for sx, phase in ((488, 0.0), (511, 2.8), (534, 1.4)):
         pts = []
         for i in range(25):
             t = i / 24.0
-            pts.append((sx + 11 * math.sin(t * math.pi + phase),
-                        676 - t * 44))
-        b.stroke(pts, 6, STEAM)
+            pts.append((sx + 13 * math.sin(t * math.pi + phase),
+                        676 - t * 46))
+        b.stroke(pts, 9, mix(STEAM, EDGE, 0.5))
     heart(b, 511, 740, 0.5, PAPER)
 
     return b.finish()
